@@ -325,11 +325,11 @@ class EntryRow(QWidget):
         filled = [room is not None, target is not None, bool(number)]
         if not any(filled):
             return None
-        if not all(filled):
-            raise ValueError("请完整选择房间、图案和数字")
-        if not isinstance(room, Room) or not isinstance(target, Target):
-            raise ValueError("房间或图案数据无效")
-        return Entry(room=room, target=target, number=number)
+        if room is not None and not isinstance(room, Room):
+            raise ValueError("房间数据无效")
+        if target is not None and not isinstance(target, Target):
+            raise ValueError("图案数据无效")
+        return Entry(room=room, target=target, number=number or None)
 
     def set_readonly(self, readonly: bool) -> None:
         self._readonly = readonly
