@@ -788,8 +788,7 @@ class Overlay(QWidget):
             # 状态 D：连 seed 都没有，什么都不渲染
             self._set_trial_text("")
             self._set_editing(False)
-            self.body.setVisible(False)
-            self._fit()
+            self._apply_collapsed()
             return
 
         info = describe_trial(trial) if trial else None
@@ -797,15 +796,14 @@ class Overlay(QWidget):
             # 状态 A：拿不到关卡信息
             self._set_trial_text("")
             self._set_editing(False)
-            self.body.setVisible(False)
-            self._fit()
+            self._apply_collapsed()
             return
 
         if trial == fpi_mt02.TRIAL_ID:
             self._set_trial_text(info["name_zh"] or info["map_name"] or info["trial_id"])
             self._render_fpi_mt02(seed)
             self._set_editing(False)
-            self._fit()
+            self._apply_collapsed()
             return
 
         # 中文名还没录入时退到地图名，至少能看出是哪一关
@@ -827,7 +825,7 @@ class Overlay(QWidget):
             self._render_rows(info, codes, readonly=True)
             self._set_editing(False)
 
-        self._fit()
+        self._apply_collapsed()
 
     def _set_trial_text(self, text: str) -> None:
         """关卡名有内容才占位，没有就整行收起来。"""
@@ -950,9 +948,8 @@ class Overlay(QWidget):
                 Qt.AlignmentFlag.AlignHCenter,
             )
 
-        # 渲染出内容后要把 body 重新显示出来（之前可能因无数据被隐藏）
-        self.body.setVisible(not self._collapsed)
-        self.body.setMaximumHeight(16777215 if not self._collapsed else 0)
+        # 渲染出内容后由统一的可见性方法恢复 body，避免各分支各自 setVisible。
+        self._sync_body_visibility()
 
         if center:
             self.grid.addWidget(QWidget(), 0, len(slots) + 1)
@@ -1114,11 +1111,15 @@ class Overlay(QWidget):
             return True
         return self.grid.count() > 0
 
-    def _apply_collapsed(self) -> None:
+    def _sync_body_visibility(self) -> bool:
+        """唯一的 body 显隐入口：由折叠状态和内容状态计算。"""
         show_body = (not self._collapsed) and self._body_has_content()
         self.body.setVisible(show_body)
-        # 折叠时把 body 最大高度压成 0，避免残留高度把面板拉长
         self.body.setMaximumHeight(16777215 if show_body else 0)
+        return show_body
+
+    def _apply_collapsed(self) -> None:
+        self._sync_body_visibility()
         # 显隐切换后布局会缓存旧尺寸，强制失效并在下一轮事件循环重算，
         # 否则折叠/展开几次后窗口会被拉长
         self.body.updateGeometry()
