@@ -13,6 +13,8 @@ UE 每次启动都会重写 OPP.log，日志基本只追加。为了不随日志
 import logging
 import os
 import re
+from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from app_paths import enable_utf8_stdout
@@ -26,8 +28,14 @@ TRIAL_PATTERN = re.compile(r"Trial ID:\s*([A-Za-z0-9_]+)")
 # 同一行里同时有 Trial ID 和 Seed，优先用它，避免两者来自不同阶段
 STATE_PATTERN = re.compile(r"Trial ID:\s*([A-Za-z0-9_]+).{0,300}?Seed:\s*(\d+)")
 STAGE_PATTERN = re.compile(r"Stage:\s*([A-Za-z0-9_]+)")
+PROGRAM_PATTERN = re.compile(r"Program ID:\s*([^,]+)")
+GAMESTAGE_PATTERN = re.compile(r"GameStageInfo changed")
+STAGEREADY_PATTERN = re.compile(r"StageReady")
+VARIATOR_PATTERN = re.compile(r"Variator Active:\s*(\S+)")
+EVENT_PREFIX_PATTERN = re.compile(r"^\[([^\]]+)\]\[([^\]]*)\]")
 TRIAL_ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$")
 TAIL_CHUNK = 1024 * 1024  # 先读最后 1 MB；不够再翻倍
+PRE_LOOKBACK_SECONDS = 0.005  # 5ms
 
 
 def get_log_dir() -> Path:
@@ -111,6 +119,161 @@ def _parse_game_text(text: str) -> tuple[str | None, str | None, str | None]:
         break
 
     return trial_raw, seed_raw, stage
+
+
+def _parse_timestamp(raw: str) -> datetime | None:
+    try:
+        # 2026.12.06-11.41.39:270，%f 会把 270 当成 270000 微秒
+        return datetime.strptime(raw, "%Y.%m.%d-%H.%M.%S:%f")
+    except ValueError:
+        return None
+
+
+@dataclass(frozen=True)
+class LogEvent:
+    kind: str
+    timestamp: datetime
+    frame: int
+    line_no: int
+    program_id: str | None = None
+    trial_id: str | None = None
+    seed: str | None = None
+    stage: str | None = None
+    variable: str | None = None
+
+
+@dataclass(frozen=True)
+class LogSnapshot:
+    events: tuple[LogEvent, ...]
+    program_id: str | None
+    trial_id: str | None
+    seed: str | None
+    stage: str | None
+
+
+def _parse_event_lines(text: str) -> list[LogEvent]:
+    events: list[LogEvent] = []
+    for line_no, line in enumerate(text.splitlines(), 1):
+        prefix = EVENT_PREFIX_PATTERN.match(line)
+        if prefix is None:
+            continue
+        timestamp = _parse_timestamp(prefix.group(1).strip())
+        if timestamp is None:
+            continue
+        try:
+            frame = int(prefix.group(2).strip())
+        except ValueError:
+            frame = 0
+
+        if GAMESTAGE_PATTERN.search(line):
+            trial_match = TRIAL_PATTERN.search(line)
+            seed_match = SEED_PATTERN.search(line)
+            stage_match = STAGE_PATTERN.search(line)
+            program_match = PROGRAM_PATTERN.search(line)
+            events.append(
+                LogEvent(
+                    kind="gamestage",
+                    timestamp=timestamp,
+                    frame=frame,
+                    line_no=line_no,
+                    program_id=(program_match.group(1).strip() if program_match else None),
+                    trial_id=(trial_match.group(1) if trial_match else None),
+                    seed=(seed_match.group(1) if seed_match else None),
+                    stage=(stage_match.group(1) if stage_match else None),
+                )
+            )
+            continue
+
+        if STAGEREADY_PATTERN.search(line):
+            trial_match = TRIAL_PATTERN.search(line)
+            seed_match = SEED_PATTERN.search(line)
+            stage_match = STAGE_PATTERN.search(line)
+            events.append(
+                LogEvent(
+                    kind="stageready",
+                    timestamp=timestamp,
+                    frame=frame,
+                    line_no=line_no,
+                    trial_id=(trial_match.group(1) if trial_match else None),
+                    seed=(seed_match.group(1) if seed_match else None),
+                    stage=(stage_match.group(1) if stage_match else None),
+                )
+            )
+            continue
+
+        variable_match = VARIATOR_PATTERN.search(line)
+        if variable_match:
+            events.append(
+                LogEvent(
+                    kind="variator",
+                    timestamp=timestamp,
+                    frame=frame,
+                    line_no=line_no,
+                    variable=variable_match.group(1),
+                )
+            )
+    return events
+
+
+def _pre_start_index(events: list[LogEvent], game_index: int) -> int | None:
+    game = events[game_index]
+    before = [
+        (index, event)
+        for index, event in enumerate(events[:game_index])
+        if event.kind == "variator"
+    ]
+    same_frame = [item for item in before if item[1].frame == game.frame]
+    if same_frame:
+        return min(index for index, _ in same_frame)
+
+    near = [
+        (index, event)
+        for index, event in before
+        if 0 <= (game.timestamp - event.timestamp).total_seconds() <= PRE_LOOKBACK_SECONDS
+    ]
+    if not near:
+        return None
+    latest_ts = max(event.timestamp for _, event in near)
+    return min(
+        index for index, event in near if event.timestamp == latest_ts
+    )
+
+
+def read_log_snapshot() -> LogSnapshot:
+    """一次读取日志，返回当前局状态和变量提取所需事件。"""
+    log_file = find_latest_log()
+    if log_file is None:
+        return LogSnapshot((), None, None, None, None)
+
+    window = TAIL_CHUNK
+    while True:
+        result = _read_log_tail(log_file, window)
+        if result is None:
+            return LogSnapshot((), None, None, None, None)
+        text, at_start = result
+        events = _parse_event_lines(text)
+        games = [index for index, event in enumerate(events) if event.kind == "gamestage"]
+
+        if games:
+            game_index = games[-1]
+            game = events[game_index]
+            pre_index = _pre_start_index(events, game_index)
+            if pre_index is not None or at_start or game.program_id == "programCHAIN":
+                start = pre_index if pre_index is not None else game_index
+                selected = tuple(events[start:])
+                return LogSnapshot(
+                    events=selected,
+                    program_id=game.program_id,
+                    trial_id=game.trial_id,
+                    seed=game.seed,
+                    stage=game.stage,
+                )
+
+        if at_start:
+            trial_raw, seed_raw, stage = _parse_game_text(text)
+            return LogSnapshot((), None, trial_raw, seed_raw, stage)
+
+        window *= 2
 
 
 def _find_last_in_tail(

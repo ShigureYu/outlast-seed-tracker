@@ -39,6 +39,11 @@ DATA_DIR = APP_DIR / "data"
 CONFIG_PATH = DATA_DIR / "config.json"
 XLSX_PATH = DATA_DIR / "seed.xlsx"
 TRIAL_INFO_DIR = _bundle_dir() / "data" / "trial_info"
+VARIABLES_PATH = DATA_DIR / "variables.json"
+TMP_DIR = APP_DIR / "tmp"
+VARIABLE_PREVIEW_PATH = TMP_DIR / "variables_preview.txt"
+LOGS_DIR = APP_DIR / "logs"
+VARIABLE_ERROR_LOG = LOGS_DIR / "variables-error.log"
 DEFAULT_DB_NAME = "seed.db"
 
 
