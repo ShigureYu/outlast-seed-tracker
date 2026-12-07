@@ -63,7 +63,6 @@ import updater
 from app_paths import (
     DB_PATH,
     VARIATOR_ERROR_LOG,
-    VARIATOR_PREVIEW_PATH,
     VARIATORS_PATH,
     enable_utf8_stdout,
     ensure_database,
@@ -88,7 +87,7 @@ from shortcuts import (
 from slot_config import SlotSpec
 from trial_info import load_trial_info
 from variators import VariatorStore
-from variators_preview import VariatorPreviewWriter
+from variator_overlay import VariatorOverlay
 from variator_strategies import strategy_for
 
 logger = logging.getLogger(__name__)
@@ -582,9 +581,7 @@ class Overlay(QWidget):
         self._shortcuts, self._shortcut_warnings = load_shortcuts(self._config)
         self._window_shortcuts: dict[str, QShortcut] = {}
         self._variator_store = VariatorStore(VARIATORS_PATH, VARIATOR_ERROR_LOG)
-        self._variator_preview = VariatorPreviewWriter(
-            VARIATOR_PREVIEW_PATH, VARIATOR_ERROR_LOG
-        )
+        self._variator_overlay = VariatorOverlay()
         self.setMinimumWidth(MIN_WINDOW_WIDTH)
         self.setStyleSheet(STYLE)
 
@@ -777,6 +774,13 @@ class Overlay(QWidget):
     def current_variators(self) -> list[str]:
         return self._variator_store.current()
 
+    def _refresh_variator_overlay(self) -> None:
+        names = [
+            self._variator_store.display_name(variator)
+            for variator in self._variator_store.current()
+        ]
+        self._variator_overlay.set_variators(names)
+
     def _update_variators(self, snapshot, force: bool = False) -> None:
         trial = normalize_trial_id(snapshot.trial_id)
         seed = normalize_seed(snapshot.seed)
@@ -785,9 +789,11 @@ class Overlay(QWidget):
 
         if not snapshot.events and trial is None and seed is None:
             self._variator_store.update(key_trial, key_seed, [], complete=False)
+            self._refresh_variator_overlay()
             return
 
         if not force and self._variator_store.is_complete(key_trial, key_seed):
+            self._refresh_variator_overlay()
             return
 
         result = strategy_for(snapshot.program_id).extract(snapshot)
@@ -797,21 +803,7 @@ class Overlay(QWidget):
             result.variators,
             complete=result.complete,
         )
-        if not result.variators:
-            return
-
-        info = describe_trial(trial) if trial else None
-        name = (
-            (info["name_zh"] or info["map_name"] or trial)
-            if info is not None
-            else (trial or "")
-        )
-        self._variator_preview.upsert(
-            key_trial,
-            key_seed,
-            name,
-            [self._variator_store.display_name(variator) for variator in result.variators],
-        )
+        self._refresh_variator_overlay()
 
     def refresh(self, force: bool = False) -> None:
         snapshot = read_log_snapshot()
@@ -1758,6 +1750,8 @@ class Overlay(QWidget):
         再加上后台可能还有检查更新的线程卡在网络请求上，进程会一直活着。
         """
         self._timer.stop()
+        if self._variator_overlay is not None:
+            self._variator_overlay.close()
         worker = self._worker
         if worker is not None and worker.isRunning():
             worker.quit()
