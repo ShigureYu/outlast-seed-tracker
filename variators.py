@@ -1,4 +1,4 @@
-"""日志变量的内存状态与 variables.json 持久化。"""
+"""日志变量的内存状态与 variators.json 持久化。"""
 
 from __future__ import annotations
 
@@ -10,13 +10,13 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 
-class VariableStore:
+class VariatorStore:
     def __init__(self, path: Path, error_log: Path) -> None:
         self._path = path
         self._error_log = error_log
         self._map: dict[str, str] = {}
         self._key: tuple[str, str] | None = None
-        self._variables: list[str] = []
+        self._variators: list[str] = []
         self._complete = False
         self._load()
 
@@ -36,7 +36,7 @@ class VariableStore:
             }
         except (OSError, ValueError) as exc:
             self._map = {}
-            self._write_error(f"加载 variables.json 失败: {exc}")
+            self._write_error(f"加载 variators.json 失败: {exc}")
 
     def _write_error(self, message: str) -> None:
         logger.warning("%s", message)
@@ -46,7 +46,7 @@ class VariableStore:
             with self._error_log.open("a", encoding="utf-8") as handle:
                 handle.write(line)
         except OSError:
-            logger.exception("写入 variables 错误日志失败")
+            logger.exception("写入 variators 错误日志失败")
 
     def _persist(self) -> None:
         try:
@@ -56,27 +56,27 @@ class VariableStore:
                 encoding="utf-8",
             )
         except OSError as exc:
-            self._write_error(f"写入 variables.json 失败: {exc}")
+            self._write_error(f"写入 variators.json 失败: {exc}")
 
     def update(
         self,
         trial_id: str,
         seed: str,
-        variables: list[str],
+        variators: list[str],
         complete: bool = False,
     ) -> list[str]:
         key = (str(trial_id), str(seed))
         if key != self._key:
             self._key = key
-            self._variables = []
+            self._variators = []
             self._complete = False
 
         known_changed = False
-        for name in variables:
+        for name in variators:
             if not name or name == "None":
                 continue
-            if name not in self._variables:
-                self._variables.append(name)
+            if name not in self._variators:
+                self._variators.append(name)
             if name not in self._map:
                 self._map[name] = ""
                 known_changed = True
@@ -84,10 +84,10 @@ class VariableStore:
         if known_changed:
             self._persist()
         self._complete = self._complete or complete
-        return list(self._variables)
+        return list(self._variators)
 
     def current(self) -> list[str]:
-        return list(self._variables)
+        return list(self._variators)
 
     def is_complete(self, trial_id: str, seed: str) -> bool:
         return self._key == (str(trial_id), str(seed)) and self._complete
@@ -97,4 +97,4 @@ class VariableStore:
         return value or name
 
 
-__all__ = ["VariableStore"]
+__all__ = ["VariatorStore"]

@@ -62,9 +62,9 @@ import fpi_mt02
 import updater
 from app_paths import (
     DB_PATH,
-    VARIABLE_ERROR_LOG,
-    VARIABLE_PREVIEW_PATH,
-    VARIABLES_PATH,
+    VARIATOR_ERROR_LOG,
+    VARIATOR_PREVIEW_PATH,
+    VARIATORS_PATH,
     enable_utf8_stdout,
     ensure_database,
     load_config,
@@ -87,8 +87,8 @@ from shortcuts import (
 )
 from slot_config import SlotSpec
 from trial_info import load_trial_info
-from variables import VariableStore
-from variables_preview import VariablePreviewWriter
+from variators import VariatorStore
+from variators_preview import VariatorPreviewWriter
 from variator_strategies import strategy_for
 
 logger = logging.getLogger(__name__)
@@ -581,9 +581,9 @@ class Overlay(QWidget):
         self._config = load_config()
         self._shortcuts, self._shortcut_warnings = load_shortcuts(self._config)
         self._window_shortcuts: dict[str, QShortcut] = {}
-        self._variable_store = VariableStore(VARIABLES_PATH, VARIABLE_ERROR_LOG)
-        self._variable_preview = VariablePreviewWriter(
-            VARIABLE_PREVIEW_PATH, VARIABLE_ERROR_LOG
+        self._variator_store = VariatorStore(VARIATORS_PATH, VARIATOR_ERROR_LOG)
+        self._variator_preview = VariatorPreviewWriter(
+            VARIATOR_PREVIEW_PATH, VARIATOR_ERROR_LOG
         )
         self.setMinimumWidth(MIN_WINDOW_WIDTH)
         self.setStyleSheet(STYLE)
@@ -774,30 +774,30 @@ class Overlay(QWidget):
         self._log_stamp = stamp
         self.refresh()
 
-    def current_variables(self) -> list[str]:
-        return self._variable_store.current()
+    def current_variators(self) -> list[str]:
+        return self._variator_store.current()
 
-    def _update_variables(self, snapshot, force: bool = False) -> None:
+    def _update_variators(self, snapshot, force: bool = False) -> None:
         trial = normalize_trial_id(snapshot.trial_id)
         seed = normalize_seed(snapshot.seed)
         key_trial = trial or ""
         key_seed = seed or ""
 
         if not snapshot.events and trial is None and seed is None:
-            self._variable_store.update(key_trial, key_seed, [], complete=False)
+            self._variator_store.update(key_trial, key_seed, [], complete=False)
             return
 
-        if not force and self._variable_store.is_complete(key_trial, key_seed):
+        if not force and self._variator_store.is_complete(key_trial, key_seed):
             return
 
         result = strategy_for(snapshot.program_id).extract(snapshot)
-        self._variable_store.update(
+        self._variator_store.update(
             key_trial,
             key_seed,
-            result.variables,
+            result.variators,
             complete=result.complete,
         )
-        if not result.variables:
+        if not result.variators:
             return
 
         info = describe_trial(trial) if trial else None
@@ -806,11 +806,11 @@ class Overlay(QWidget):
             if info is not None
             else (trial or "")
         )
-        self._variable_preview.upsert(
+        self._variator_preview.upsert(
             key_trial,
             key_seed,
             name,
-            [self._variable_store.display_name(variable) for variable in result.variables],
+            [self._variator_store.display_name(variator) for variator in result.variators],
         )
 
     def refresh(self, force: bool = False) -> None:
@@ -825,7 +825,7 @@ class Overlay(QWidget):
         key = (trial, seed)
 
         if not force and key == self._last_key and not self._editing:
-            self._update_variables(snapshot, force=False)
+            self._update_variators(snapshot, force=False)
             return
         self._last_key = key
         self._trial, self._seed = trial, seed
@@ -833,7 +833,7 @@ class Overlay(QWidget):
         # 日志里新出现的关卡先登记到 TRIAL_META（只插不改）。
         # 放在 describe_trial 之前，这次刷新就能把地图名显示出来。
         register_trial_from_log(trial, map_name)
-        self._update_variables(snapshot, force=force)
+        self._update_variators(snapshot, force=force)
 
         # 有意显示日志原文（如 58058），而不是还原后的 58：
         # 排查问题时可以直接拿这个数去日志里搜，省掉心算 ×1001 的逆运算。

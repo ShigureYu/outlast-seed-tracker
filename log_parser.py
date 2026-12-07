@@ -139,7 +139,7 @@ class LogEvent:
     trial_id: str | None = None
     seed: str | None = None
     stage: str | None = None
-    variable: str | None = None
+    variator: str | None = None
 
 
 @dataclass(frozen=True)
@@ -201,15 +201,15 @@ def _parse_event_lines(text: str) -> list[LogEvent]:
             )
             continue
 
-        variable_match = VARIATOR_PATTERN.search(line)
-        if variable_match:
+        variator_match = VARIATOR_PATTERN.search(line)
+        if variator_match:
             events.append(
                 LogEvent(
                     kind="variator",
                     timestamp=timestamp,
                     frame=frame,
                     line_no=line_no,
-                    variable=variable_match.group(1),
+                    variator=variator_match.group(1),
                 )
             )
     return events

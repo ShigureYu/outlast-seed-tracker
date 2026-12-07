@@ -10,7 +10,7 @@ from log_parser import LogEvent, LogSnapshot, PRE_LOOKBACK_SECONDS
 
 @dataclass(frozen=True)
 class ExtractionResult:
-    variables: list[str]
+    variators: list[str]
     complete: bool
 
 
@@ -21,7 +21,7 @@ class VariatorStrategy(Protocol):
 def _clean(events: list[LogEvent]) -> list[str]:
     result: list[str] = []
     for event in events:
-        name = event.variable
+        name = event.variator
         if not name or name == "None":
             continue
         if name not in result:
@@ -96,8 +96,8 @@ class RebirthStrategy:
         game_index = _game_index(snapshot.events)
         if game_index is None:
             return ExtractionResult([], False)
-        variables = _clean(_pre_events(snapshot.events, game_index))
-        return ExtractionResult(variables, bool(variables))
+        variators = _clean(_pre_events(snapshot.events, game_index))
+        return ExtractionResult(variators, bool(variators))
 
 
 class MidStrategy:
@@ -106,8 +106,8 @@ class MidStrategy:
         if game_index is None:
             return ExtractionResult([], False)
         ready_index = _stage_ready_index(snapshot.events, game_index)
-        variables = _clean(_mid_events(snapshot.events, game_index, ready_index))
-        return ExtractionResult(variables, bool(variables))
+        variators = _clean(_mid_events(snapshot.events, game_index, ready_index))
+        return ExtractionResult(variators, bool(variators))
 
 
 class ChainStrategy:
@@ -118,10 +118,10 @@ class ChainStrategy:
         ready_index = _stage_ready_index(snapshot.events, game_index)
         if ready_index is None:
             # 没有 StageReady 时退化为 mid，避免直接丢变量
-            variables = _clean(_mid_events(snapshot.events, game_index, None))
+            variators = _clean(_mid_events(snapshot.events, game_index, None))
         else:
-            variables = _clean(_post_events(snapshot.events, ready_index))
-        return ExtractionResult(variables, bool(variables))
+            variators = _clean(_post_events(snapshot.events, ready_index))
+        return ExtractionResult(variators, bool(variators))
 
 
 REBIRTH = RebirthStrategy()
