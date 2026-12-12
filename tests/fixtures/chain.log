@@ -1,0 +1,193 @@
+[2026.12.05-23.47.23:398][198]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: FPC_MT01, Program difficulty: Insane, Stage: FunParkCanal, Mission: FPC_MT01, Seed: 28028, EffectiveNumberOfPlayers: 2
+[2026.12.05-23.48.47:429][274]RB:  StageReady. Trial ID: FPC_MT01, Stage: FunParkCanal, Mission: FPC_MT01, Seed: 28028, ENbPlayer: 2
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: Escalation
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: Ultimate3
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: CollectRats
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: BloodDonations
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: Inventory_Minus2
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: MorePitchers
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: RollingGates_CloseAfterPassage
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: NoRigs
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: SecurityCameras
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: ExplosiveMines
+[2026.12.05-23.48.55:153][957]RB:  Variator Active: ExtractEscapePlan
+[2026.12.05-23.53.14:773][140]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: DTS_MT03, Program difficulty: Insane, Stage: DowntownSewer, Mission: DTS_MT03, Seed: 233233, EffectiveNumberOfPlayers: 4
+[2026.12.05-23.54.29:944][420]RB:  StageReady. Trial ID: DTS_MT03, Stage: DowntownSewer, Mission: DTS_MT03, Seed: 233233, ENbPlayer: 4
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: Escalation
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: Ultimate3
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: FindTheRadio
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: CollectRigParts
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: ColdTrial
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: DeadlyPrimeAsset
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: NoRigUpgrades
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: Inventory_Minus2
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: MoreImposters
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: NauseaTraps
+[2026.12.05-23.54.37:297][ 76]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.00.14:645][ 50]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: SMC_MT02, Program difficulty: Insane, Stage: ShoppingMallCarrefour, Mission: SMC_MT02, Seed: 721721, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.01.28:692][234]RB:  StageReady. Trial ID: SMC_MT02, Stage: ShoppingMallCarrefour, Mission: SMC_MT02, Seed: 721721, ENbPlayer: 4
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: Escalation
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: Ultimate3
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: FindTheRadio
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: BreakTVs
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: TogetherWeAreStronger
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: ColdMines
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: MoreImposters
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: DontMakeNoise
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: BlockedDoors
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: PermanentHallucinations
+[2026.12.06-00.01.36:368][912]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.05.30:692][617]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: MHS_MT01, Program difficulty: Insane, Stage: MobsterHideoutSyndicate, Mission: MHS_MT01, Seed: 535535, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.06.45:581][888]RB:  StageReady. Trial ID: MHS_MT01, Stage: MobsterHideoutSyndicate, Mission: MHS_MT01, Seed: 535535, ENbPlayer: 4
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: Escalation
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: Ultimate3
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: CollectGifts
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: CollectPosters
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: DontMakeNoise
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: BlockedPaths
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: NoPlayerUpgrades
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: RigsOnCorpses
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: PrimeRoulette
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: RollingGates_Sound
+[2026.12.06-00.06.52:935][542]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.11.00:245][434]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: OR_Trial, Program difficulty: Insane, Stage: Orphanage, Mission: OR_Trial, Seed: 159159, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.12.15:022][622]RB:  StageReady. Trial ID: OR_Trial, Stage: Orphanage, Mission: OR_Trial, Seed: 159159, ENbPlayer: 4
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: Escalation
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: Ultimate3
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: FindTheTelevision
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: CollectGifts
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: SecurityCameras
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: ColdMines
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: NoRigs
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: PermanentHallucinations
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: PermanentMines
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: HighDoorVariators
+[2026.12.06-00.12.22:248][263]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.20.30:618][ 71]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: SMC_MT01, Program difficulty: Insane, Stage: ShoppingMallCarrefour, Mission: SMC_MT01, Seed: 224224, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.21.45:879][297]RB:  StageReady. Trial ID: SMC_MT01, Stage: ShoppingMallCarrefour, Mission: SMC_MT01, Seed: 224224, ENbPlayer: 4
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: Escalation
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: Ultimate3
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: CollectGifts
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: CollectPosters
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: BombStrapped
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: DontMakeNoise
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: MorePitchers
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: DamageDisableRigs
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: NoPlaceToHide2
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: VoiceDisturbance_Escalation
+[2026.12.06-00.21.53:092][928]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.28.43:524][194]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: ORS_MT03, Program difficulty: Insane, Stage: OrphanageServices, Mission: ORS_MT03, Seed: 407407, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.29.57:725][454]RB:  StageReady. Trial ID: ORS_MT03, Stage: OrphanageServices, Mission: ORS_MT03, Seed: 407407, ENbPlayer: 4
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: Escalation
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: Ultimate3
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: GenericCollectBoxesSecondaryObjective
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: CollectPendants
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: FireMines
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: NoPerks
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: PadLockedDoors
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: EnragedEnemies
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: RollingGates_Sound
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: SecurityCameras
+[2026.12.06-00.30.05:052][ 92]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.35.40:027][962]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: CHJ_MT01, Program difficulty: Insane, Stage: CourthouseJudicial, Mission: CHJ_MT01, Seed: 158158, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.36.55:252][263]RB:  StageReady. Trial ID: CHJ_MT01, Stage: CourthouseJudicial, Mission: CHJ_MT01, Seed: 158158, ENbPlayer: 4
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: Escalation
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: Ultimate3
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: CollectGifts
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: GenericFrequencyMatchSecondaryObjective
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: Inventory_Minus2
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: ChemicalShock
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: MorePushers
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: PermanentMines
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: ExitRush
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: Bleeding
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.37.02:634][919]RB:  Variator Active: None
+[2026.12.06-00.42.26:196][475]RB:  Variator Active: CollectFromCorpses
+[2026.12.06-00.42.26:196][475]RB:  Variator Active: PermanentHallucinations
+[2026.12.06-00.42.26:196][475]RB:  Variator Active: MoreImposters
+[2026.12.06-00.42.26:196][475]RB:  GameStageInfo changed. Program ID: programHalloween7, Trial ID: ORI_MT02, Program difficulty: Normal, Stage: OrphanageInstitution, Mission: ORI_MT02, Seed: 576576, EffectiveNumberOfPlayers: 1
+[2026.12.06-00.42.26:867][502]RB:  Variator Active: CollectFromCorpses
+[2026.12.06-00.42.26:867][502]RB:  Variator Active: PermanentHallucinations
+[2026.12.06-00.42.26:867][502]RB:  Variator Active: MoreImposters
+[2026.12.06-00.42.26:867][502]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.44.00:115][ 65]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: TFS_MT02, Program difficulty: Insane, Stage: ToyFactoryShipping, Mission: TFS_MT02, Seed: 883883, EffectiveNumberOfPlayers: 3
+[2026.12.06-00.44.11:833][688]RB:  StageReady. Trial ID: TFS_MT02, Stage: ToyFactoryShipping, Mission: TFS_MT02, Seed: 883883, ENbPlayer: 3
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: Escalation
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: Ultimate3
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: FindTheTelevision
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: CollectRigParts
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: DeepBurn
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: PsychosisDamage
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: MirrorWorld
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: NoPlaceToHide2
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: NoRadio_Escalation
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: EnragedEnemies
+[2026.12.06-00.44.11:836][688]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.49.31:963][ 22]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: CHA_MT03, Program difficulty: Insane, Stage: CourthouseArchives, Mission: CHA_MT03, Seed: 933933, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.50.47:605][360]RB:  StageReady. Trial ID: CHA_MT03, Stage: CourthouseArchives, Mission: CHA_MT03, Seed: 933933, ENbPlayer: 4
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: Escalation
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: Ultimate3
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: FindTheTelevision
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: ShutTheValves
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: PrimeTime
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: ColdTrial
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: SecurityCameras
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: BombStrapped
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: PsychosisDamage
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: PermanentMines
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.50.54:883][985]RB:  Variator Active: SpawnLiliyaTrap
+[2026.12.06-00.56.27:302][427]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: PSB_MT02, Program difficulty: Insane, Stage: PoliceStationBasement, Mission: PSB_MT02, Seed: 323323, EffectiveNumberOfPlayers: 4
+[2026.12.06-00.57.42:249][879]RB:  StageReady. Trial ID: PSB_MT02, Stage: PoliceStationBasement, Mission: PSB_MT02, Seed: 323323, ENbPlayer: 4
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: Escalation
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: Ultimate3
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: CollectPendants
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: CollectPosters
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: DontMakeNoise
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: RollingGates_CloseAfterPassage
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: NoRadio_Escalation
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: ChemicalShock
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: Bleeding
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: NoRigs
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-00.57.49:675][537]RB:  Variator Active: None
+[2026.12.06-01.01.58:943][769]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: PSO_MT01, Program difficulty: Insane, Stage: PoliceStationOffices, Mission: PSO_MT01, Seed: 502502, EffectiveNumberOfPlayers: 4
+[2026.12.06-01.03.13:787][ 72]RB:  StageReady. Trial ID: PSO_MT01, Stage: PoliceStationOffices, Mission: PSO_MT01, Seed: 502502, ENbPlayer: 4
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: Escalation
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: Ultimate3
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: ShutTheValves
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: CollectGifts
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: PadLockedDoors
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: FlameThrowerTraps
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: NoRadio_Escalation
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: MorePushers
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: EnragedEnemies
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: DamageDisableRigs
+[2026.12.06-01.03.21:130][716]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-01.08.39:382][762]RB:  GameStageInfo changed. Program ID: programCHAIN, Trial ID: FPI_MT01, Program difficulty: Insane, Stage: FunParkIllusion, Mission: FPI_MT01, Seed: 936936, EffectiveNumberOfPlayers: 4
+[2026.12.06-01.09.54:397][ 37]RB:  StageReady. Trial ID: FPI_MT01, Stage: FunParkIllusion, Mission: FPI_MT01, Seed: 936936, ENbPlayer: 4
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: Escalation
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: Ultimate3
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: BloodDonations
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: FindTheRadio
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: DualRandomSecondaryObjective
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: BombStrapped
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: RollingGates_Sound
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: VoiceDisturbance_Escalation
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: MoreImposters
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: MirrorWorld
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: ExitRush
+[2026.12.06-01.10.01:687][686]RB:  Variator Active: ExtractEscapePlan

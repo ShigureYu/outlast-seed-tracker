@@ -154,6 +154,7 @@ class LogSnapshot:
 def _parse_event_lines(text: str) -> list[LogEvent]:
     events: list[LogEvent] = []
     for line_no, line in enumerate(text.splitlines(), 1):
+        line = line.lstrip("\ufeff")
         prefix = EVENT_PREFIX_PATTERN.match(line)
         if prefix is None:
             continue

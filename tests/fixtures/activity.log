@@ -1,0 +1,47 @@
+[2026.12.06-11.41.39:270][556]RB:  Variator Active: MirrorWorld
+[2026.12.06-11.41.39:270][556]RB:  Variator Active: Bundle_NPC2
+[2026.12.06-11.41.39:270][556]RB:  Variator Active: LimitedItems2
+[2026.12.06-11.41.39:270][556]RB:  Variator Active: Bundle_Traps2
+[2026.12.06-11.41.39:271][556]RB:  GameStageInfo changed. Program ID: None, Trial ID: release2_morphogenic_hard, Program difficulty: Normal, Stage: MansionEscape2, Mission: MansionEscape_Morphogenic, Seed: 415415, EffectiveNumberOfPlayers: 1
+[2026.12.06-11.42.55:174][810]RB:  StageReady. Trial ID: release2_morphogenic_hard, Stage: MansionEscape2, Mission: MansionEscape_Morphogenic, Seed: 415415, ENbPlayer: 1
+
+
+
+[2026.12.06-11.44.29:576][871]RB:  Variator Active: RebirthVariator
+[2026.12.06-11.44.29:576][871]RB:  Variator Active: MirrorWorld
+[2026.12.06-11.44.29:576][871]RB:  Variator Active: Bleeding
+[2026.12.06-11.44.29:576][871]RB:  Variator Active: RebirthMysteryVariator
+[2026.12.06-11.44.29:577][871]RB:  GameStageInfo changed. Program ID: programReborn, Trial ID: DTS_MT01, Program difficulty: Normal, Stage: DowntownSewer, Mission: DTS_MT01, Seed: 641641, EffectiveNumberOfPlayers: 1
+[2026.12.06-11.45.51:679][796]RB:  StageReady. Trial ID: DTS_MT01, Stage: DowntownSewer, Mission: DTS_MT01, Seed: 641641, ENbPlayer: 1
+
+
+
+[2026.12.06-12.03.03:826][798]RB:  Variator Active: CollectFromCorpses
+[2026.12.06-12.03.03:827][798]RB:  Variator Active: PermanentHallucinations
+[2026.12.06-12.03.03:827][798]RB:  Variator Active: MoreImposters
+[2026.12.06-12.03.03:827][798]RB:  Variator Active: Invasion_Global
+[2026.12.06-12.03.03:827][798]RB:  GameStageInfo changed. Program ID: programHalloween7, Trial ID: FPC_MT01, Program difficulty: Normal, Stage: FunParkCanal, Mission: FPC_MT01, Seed: 417417, EffectiveNumberOfPlayers: 1
+[2026.12.06-12.03.04:675][831]RB:  Variator Active: CollectFromCorpses
+[2026.12.06-12.03.04:675][831]RB:  Variator Active: PermanentHallucinations
+[2026.12.06-12.03.04:675][831]RB:  Variator Active: MoreImposters
+[2026.12.06-12.03.04:675][831]RB:  Variator Active: Invasion_Global
+[2026.12.06-12.03.04:675][831]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-12.04.28:112][ 75]RB:  StageReady. Trial ID: FPC_MT01, Stage: FunParkCanal, Mission: FPC_MT01, Seed: 417417, ENbPlayer: 1
+
+
+
+[2026.12.06-12.06.15:452][223]RB:  Variator Active: Bundle_NPC2
+[2026.12.06-12.06.15:452][223]RB:  Variator Active: HighDoorVariators
+[2026.12.06-12.06.15:452][223]RB:  Variator Active: Bundle_Traps2
+[2026.12.06-12.06.15:452][223]RB:  Variator Active: LimitedItems2
+[2026.12.06-12.06.15:452][223]RB:  Variator Active: NoPlaceToHide2
+[2026.12.06-12.06.15:452][223]RB:  Variator Active: Insane1
+[2026.12.06-12.06.15:453][223]RB:  GameStageInfo changed. Program ID: programCoreOR, Trial ID: ORI_MT02, Program difficulty: Insane, Stage: OrphanageInstitution, Mission: ORI_MT02, Seed: 200200, EffectiveNumberOfPlayers: 1
+[2026.12.06-12.06.16:412][261]RB:  Variator Active: Bundle_NPC2
+[2026.12.06-12.06.16:412][261]RB:  Variator Active: HighDoorVariators
+[2026.12.06-12.06.16:412][261]RB:  Variator Active: Bundle_Traps2
+[2026.12.06-12.06.16:412][261]RB:  Variator Active: LimitedItems2
+[2026.12.06-12.06.16:412][261]RB:  Variator Active: NoPlaceToHide2
+[2026.12.06-12.06.16:412][261]RB:  Variator Active: Insane1
+[2026.12.06-12.06.16:412][261]RB:  Variator Active: ExtractEscapePlan
+[2026.12.06-12.08.05:263][727]RB:  StageReady. Trial ID: ORI_MT02, Stage: OrphanageInstitution, Mission: ORI_MT02, Seed: 200200, ENbPlayer: 1
