@@ -25,16 +25,22 @@ HISTORY_TABLE = "FPI_MT02_HISTORY"
 
 @dataclass(frozen=True)
 class Entry:
-    room: Room
-    target: Target
-    number: str
+    room: Room | None
+    target: Target | None
+    number: str | None
 
     def __post_init__(self) -> None:
-        if len(self.number) != 1 or self.number not in "123456789":
-            raise ValueError(f"数字必须是 1-9 的单字符: {self.number!r}")
+        if self.number is not None and (
+            len(self.number) != 1 or self.number not in "123456789"
+        ):
+            raise ValueError(f"数字必须是 1-9 的单字符或 None: {self.number!r}")
 
     def to_dict(self) -> dict:
-        return {"room": self.room.en, "pattern": self.target.name, "number": self.number}
+        return {
+            "room": self.room.en if self.room is not None else None,
+            "pattern": self.target.name if self.target is not None else None,
+            "number": self.number,
+        }
 
 
 def _now() -> str:
@@ -101,13 +107,29 @@ def _parse_entries(info: TrialInfo, raw: str, seed: int, turn: int) -> tuple[Ent
     for item in items:
         if not isinstance(item, dict):
             raise ValueError(f"seed={seed} turn={turn} 的 entries 项不是对象")
-        room = info.find_room(str(item.get("room") or ""))
-        target = info.find_target(str(item.get("pattern") or ""))
-        if room is None:
-            raise ValueError(f"未知房间: {item.get('room')!r}")
-        if target is None:
-            raise ValueError(f"未知图案: {item.get('pattern')!r}")
-        entries.append(Entry(room=room, target=target, number=str(item.get("number") or "")))
+        room_raw = item.get("room")
+        target_raw = item.get("pattern")
+        number_raw = item.get("number")
+        room = (
+            info.find_room(str(room_raw))
+            if room_raw is not None and str(room_raw).strip()
+            else None
+        )
+        target = (
+            info.find_target(str(target_raw))
+            if target_raw is not None and str(target_raw).strip()
+            else None
+        )
+        number = (
+            str(number_raw).strip()
+            if number_raw is not None and str(number_raw).strip()
+            else None
+        )
+        if room_raw not in (None, "") and room is None:
+            raise ValueError(f"未知房间: {room_raw!r}")
+        if target_raw not in (None, "") and target is None:
+            raise ValueError(f"未知图案: {target_raw!r}")
+        entries.append(Entry(room=room, target=target, number=number))
     return tuple(entries)
 
 
@@ -148,13 +170,19 @@ def _validate(
         for entry in entries:
             if not isinstance(entry, Entry):
                 raise ValueError("FPI_MT02 只接受 Entry 对象")
-            if info.find_room(entry.room.en) is None:
-                raise ValueError(f"未知房间: {entry.room.en}")
-            if info.find_target(entry.target.name) is None:
-                raise ValueError(f"未知图案: {entry.target.name}")
-            if entry.room.en in rooms:
-                raise ValueError(f"第 {turn} 轮房间重复: {entry.room.en}")
-            rooms.add(entry.room.en)
+            if entry.room is not None:
+                if not isinstance(entry.room, Room):
+                    raise ValueError("房间必须是 Room 对象或 None")
+                if info.find_room(entry.room.en) is None:
+                    raise ValueError(f"未知房间: {entry.room.en}")
+                if entry.room.en in rooms:
+                    raise ValueError(f"第 {turn} 轮房间重复: {entry.room.en}")
+                rooms.add(entry.room.en)
+            if entry.target is not None:
+                if not isinstance(entry.target, Target):
+                    raise ValueError("图案必须是 Target 对象或 None")
+                if info.find_target(entry.target.name) is None:
+                    raise ValueError(f"未知图案: {entry.target.name}")
         normalized[turn] = entries
     return normalized
 
