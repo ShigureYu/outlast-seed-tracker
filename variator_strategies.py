@@ -117,10 +117,9 @@ class ChainStrategy:
             return ExtractionResult([], False)
         ready_index = _stage_ready_index(snapshot.events, game_index)
         if ready_index is None:
-            # 没有 StageReady 时退化为 mid，避免直接丢变量
-            variators = _clean(_mid_events(snapshot.events, game_index, None))
-        else:
-            variators = _clean(_post_events(snapshot.events, ready_index))
+            # 升级治疗的变量只在 StageReady 之后出现，不能从 mid 兜底。
+            return ExtractionResult([], False)
+        variators = _clean(_post_events(snapshot.events, ready_index))
         return ExtractionResult(variators, bool(variators))
 
 

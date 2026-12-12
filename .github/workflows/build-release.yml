@@ -36,7 +36,7 @@ jobs:
       - name: Build exe
         # data/seed.db 一并塞进 exe：首次运行时自动释放到 exe 旁边，
         # 所以用户在 Release 里下载单个 exe 就能直接跑。
-        run: python -m PyInstaller --noconfirm --onefile --windowed --name OPPOverlay --add-data "data/seed.db;data" --add-data "data/trial_info;data/trial_info" overlay.py
+        run: python -m PyInstaller --noconfirm --onefile --windowed --name OPPOverlay --add-data "data/seed.db;data" --add-data "data/variators.json;data" --add-data "data/trial_info;data/trial_info" overlay.py
 
       - name: Smoke test
         shell: pwsh

@@ -66,6 +66,7 @@ from app_paths import (
     VARIATORS_PATH,
     enable_utf8_stdout,
     ensure_database,
+    ensure_variators_file,
     load_config,
 )
 from fpi_mt02_view import FPI_MT02View
@@ -87,7 +88,7 @@ from shortcuts import (
 from slot_config import SlotSpec
 from trial_info import load_trial_info
 from variators import VariatorStore
-from variator_overlay import VariatorOverlay
+from variator_overlay import HIDDEN_VARIATORS, VariatorOverlay
 from variator_strategies import strategy_for
 
 logger = logging.getLogger(__name__)
@@ -580,6 +581,7 @@ class Overlay(QWidget):
         self._config = load_config()
         self._shortcuts, self._shortcut_warnings = load_shortcuts(self._config)
         self._window_shortcuts: dict[str, QShortcut] = {}
+        ensure_variators_file()
         self._variator_store = VariatorStore(VARIATORS_PATH, VARIATOR_ERROR_LOG)
         self._variator_overlay = VariatorOverlay()
         self.setMinimumWidth(MIN_WINDOW_WIDTH)
@@ -778,6 +780,7 @@ class Overlay(QWidget):
         names = [
             self._variator_store.display_name(variator)
             for variator in self._variator_store.current()
+            if variator not in HIDDEN_VARIATORS
         ]
         self._variator_overlay.set_variators(names)
 

@@ -135,6 +135,19 @@ def _resolve_db_path() -> Path:
 
 DB_PATH = _resolve_db_path()
 BUNDLED_DB = _bundle_dir() / "data" / DEFAULT_DB_NAME
+BUNDLED_VARIATORS = _bundle_dir() / "data" / "variators.json"
+
+
+def ensure_variators_file() -> bool:
+    """首次运行时把内置 Variator 字典复制到用户 data 目录。"""
+    if VARIATORS_PATH.is_file():
+        return True
+    if not BUNDLED_VARIATORS.is_file() or BUNDLED_VARIATORS == VARIATORS_PATH:
+        return False
+    VARIATORS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(BUNDLED_VARIATORS, VARIATORS_PATH)
+    logger.info("已从内置模板创建 Variator 字典: %s", VARIATORS_PATH)
+    return True
 
 
 def ensure_database() -> bool:
