@@ -88,7 +88,7 @@ DEFAULT_STRATEGY = MidStrategy()
 
 ## 当前未提交/未合并
 
-- `feature/fpi-mt02-nullable-fields`：尚未合并到 master，也未包含在 v0.6.0 Release 中。
+- `feature/fpi-mt02-nullable-fields`：已合并到 master（`bc6a7f3`），但尚未包含在 v0.6.0 Release 中。
 - `feature/log-variators`：功能已合并到 master。
 - 当前工作区如新增 `AGENTS.md`、`docs/`、`tests/`，提交前先运行 `git status --short`。
 
